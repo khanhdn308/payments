@@ -36,7 +36,7 @@ CREATE TABLE entries (
     direction entry_direction NOT NULL,
     amount bigint NOT NULL CHECK (amount > 0),
     currency text NOT NULL,
-    created_at timestamptz NOT NULL DEFAULT now() -- an entry's currency must match its account's currency
+    created_at timestamptz NOT NULL DEFAULT now(), -- an entry's currency must match its account's currency
 
     FOREIGN KEY (account_id, currency) REFERENCES accounts (id, currency)
 );
@@ -52,7 +52,7 @@ CREATE FUNCTION check_transaction_balanced() RETURNS TRIGGER LANGUAGE PLPGSQL AS
 DECLARE
 	tx_id uuid;
 BEGIN
-	IF TG_TABLE_NAME = 'transaction' THEN
+	IF TG_TABLE_NAME = 'transactions' THEN
 		tx_id := NEW.id;
 	ELSE
 		tx_id := NEW.transaction_id;
@@ -94,10 +94,8 @@ CREATE FUNCTION forbid_ledger_changes() RETURNS TRIGGER LANGUAGE PLPGSQL AS $$
 BEGIN
 	RAISE EXCEPTION '% is append-only, post a reversing transaction instead', TG_TABLE_NAME
 	USING ERRCODE = 'restrict_violation';
-$$;
-
 END;
-
+$$;
 
 CREATE TRIGGER transactions_append_only
 BEFORE

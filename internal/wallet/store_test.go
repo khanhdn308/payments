@@ -19,7 +19,7 @@ func newStore(t *testing.T) *wallet.Store {
 		t.Skip("WALLET_TEST_DATABASE_URL is not set, skipping test")
 	}
 
-	pool, err := postgres.NewPool(t.Context(), dsn)
+	pool, err := postgres.NewPool(t.Context(), dsn, 4)
 	if err != nil {
 		t.Fatalf("failed to connect to database: %v", err)
 	}

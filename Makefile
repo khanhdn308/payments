@@ -28,3 +28,7 @@ export WALLET_TEST_DATABASE_URL
 
 test:
 	@go test -count=1 $(TESTFLAGS) ./...
+
+run-wallet:
+	@go build -ldflags "-X main.version=$(VERSION)" -o bin/wallet ./cmd/wallet
+	@WALLET_DATABASE_URL="$(DB_URL)" ./bin/wallet

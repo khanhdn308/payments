@@ -9,6 +9,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/khanhdn308/payments/internal/platform/apperr"
 	"github.com/khanhdn308/payments/internal/wallet/walletdb"
 )
 
@@ -25,7 +26,7 @@ const (
 	Credit = walletdb.EntryDirectionCredit
 )
 
-var ErrAccountNotFound = errors.New("wallet: account not found")
+var ErrAccountNotFound = fmt.Errorf("account %w", apperr.ErrNotFound)
 
 type Store struct {
 	pool *pgxpool.Pool

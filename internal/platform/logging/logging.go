@@ -15,9 +15,10 @@ type Options struct {
 func New(w io.Writer, o Options) *slog.Logger {
 	opts := &slog.HandlerOptions{Level: o.Level}
 	var h slog.Handler
-	if o.Format == "JSON" {
+	if o.Format == "json" {
 		h = slog.NewJSONHandler(w, opts)
 	} else {
+		opts.ReplaceAttr = shortTime
 		h = slog.NewTextHandler(w, opts)
 	}
 	return slog.New(contextHandler{h}).With(
